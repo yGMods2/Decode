@@ -1,5 +1,6 @@
 package com.decode.app.ui.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -17,7 +18,7 @@ fun AppTopBar(
     title: String,
     showBackButton: Boolean = false,
     onNavigateBack: () -> Unit = {},
-    actions: @Composable () -> Unit = {}
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
         title = {

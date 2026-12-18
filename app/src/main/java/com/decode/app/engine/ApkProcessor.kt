@@ -132,10 +132,11 @@ class ApkProcessor(private val context: Context) {
         try {
             val apksigner = com.android.apksig.ApkSigner.Builder(
                 listOf(
-                    com.android.apksig.ApkSigner.Signer.Builder()
-                        .setPrivateKey(config.privateKey)
-                        .setCertificates(listOf(config.certificate))
-                        .build()
+                    com.android.apksig.ApkSigner.SignerConfig.Builder(
+                        "CERT",
+                        config.privateKey,
+                        listOf(config.certificate)
+                    ).build()
                 )
             )
                 .setInputApk(apkFile)

@@ -2,6 +2,7 @@ package com.decode.app.engine.pngquant
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import java.io.File
 import java.io.FileOutputStream
 

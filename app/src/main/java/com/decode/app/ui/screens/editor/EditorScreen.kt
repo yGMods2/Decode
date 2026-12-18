@@ -72,8 +72,7 @@ fun EditorScreen(
                     focusedIndicatorColor = MaterialTheme.colorScheme.primary,
                     unfocusedIndicatorColor = MaterialTheme.colorScheme.outline
                 ),
-                maxLines = Int.MAX_VALUE,
-                scrollState = rememberScrollState()
+                maxLines = Int.MAX_VALUE
             )
         }
     }

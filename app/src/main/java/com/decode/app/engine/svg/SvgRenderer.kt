@@ -18,7 +18,7 @@ class SvgRenderer {
 
     fun renderToPicture(file: File): Picture? {
         return try {
-            val svg = SVG.getFromFile(file)
+            val svg = file.inputStream().use { SVG.getFromInputStream(it) }
             svg.renderToPicture()
         } catch (e: Exception) {
             null

@@ -107,6 +107,7 @@ dependencies {
 
     // JADX
     implementation(libs.jadx.core)
+    implementation(libs.jadx.dex.input) // plugin que permite ao JADX ler arquivos .dex
 
     // AndroidSVG
     implementation(libs.androidsvg)

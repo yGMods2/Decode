@@ -68,6 +68,7 @@ dexlib2 = { group = "org.smali", name = "dexlib2", version.ref = "dexlib2" }
 
 # JADX
 jadx-core = { group = "io.github.skylot", name = "jadx-core", version.ref = "jadx-core" }
+jadx-dex-input = { group = "io.github.skylot", name = "jadx-dex-input", version.ref = "jadx-core" }
 
 # AndroidSVG
 androidsvg = { group = "com.caverock", name = "androidsvg", version.ref = "androidsvg" }

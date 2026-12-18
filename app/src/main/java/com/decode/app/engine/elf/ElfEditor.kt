@@ -28,8 +28,8 @@ class ElfEditor {
                     return ElfHeader(false, false, false, 0, 0, 0)
                 }
 
-                val is32Bit = raf.readByte() == 1
-                val littleEndian = raf.readByte() == 1
+                val is32Bit = raf.readByte().toInt() == 1
+                val littleEndian = raf.readByte().toInt() == 1
                 val order = if (littleEndian) ByteOrder.LITTLE_ENDIAN else ByteOrder.BIG_ENDIAN
 
                 raf.seek(0)

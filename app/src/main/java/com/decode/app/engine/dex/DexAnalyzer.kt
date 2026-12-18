@@ -30,12 +30,19 @@ class DexAnalyzer {
 
             dex.classes.forEach { cls ->
                 classes++
-                methods += cls.methods.size
-                fields += cls.fields.size
+                methods += cls.methods.count()
+                fields += cls.fields.count()
             }
 
-            if (dex is org.jf.dexlib2.dexbacked.DexBackedDexFile) {
-                strings = dex.stringsCount
+            // string_ids_size fica no offset 0x38 do cabecalho DEX (little-endian)
+            java.io.RandomAccessFile(dexFile, "r").use { raf ->
+                if (raf.length() >= 0x3C) {
+                    raf.seek(0x38)
+                    val b = ByteArray(4)
+                    raf.readFully(b)
+                    strings = java.nio.ByteBuffer.wrap(b)
+                        .order(java.nio.ByteOrder.LITTLE_ENDIAN).int
+                }
             }
 
             DexInfo(1, classes, methods, fields, strings)
@@ -47,16 +54,15 @@ class DexAnalyzer {
     fun decompileToJava(dexFile: File, outputDir: File): DecompileResult {
         return try {
             val args = JadxArgs()
+            args.inputFiles.add(dexFile)
             args.setOutDir(outputDir)
             args.setFsCaseSensitive(false)
             args.setShowInconsistentCode(true)
-            args.setCfgOutput(false)
-            args.setRawCfgOutput(false)
-            args.setFallbackMode(false)
 
-            val decompiler = JadxDecompiler(args)
-            decompiler.loadFile(dexFile)
-            decompiler.save()
+            JadxDecompiler(args).use { decompiler ->
+                decompiler.load()
+                decompiler.save()
+            }
 
             val javaFiles = outputDir.walkTopDown()
                 .filter { it.extension == "java" }
